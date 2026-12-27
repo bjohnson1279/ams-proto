@@ -3,7 +3,7 @@
 # ==============================================================================
 
 # STAGE 1: Base image
-FROM node:20-alpine AS base
+FROM node:24-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -22,7 +22,7 @@ COPY . .
 RUN npm run build
 
 # STAGE 4: Production Runtime
-FROM node:20-alpine AS production
+FROM node:24-alpine AS production
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package*.json ./
